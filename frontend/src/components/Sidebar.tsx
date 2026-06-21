@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { 
+  Home,
   LayoutDashboard, 
   UploadCloud, 
   ShieldAlert, 
@@ -12,7 +13,8 @@ import {
 } from 'lucide-react';
 
 const navItems = [
-  { name: 'Command Center', href: '/', icon: LayoutDashboard },
+  { name: 'System Overview', href: '/', icon: Home },
+  { name: 'Command Center', href: '/dashboard', icon: LayoutDashboard },
   { name: 'Upload & Analysis', href: '/upload', icon: UploadCloud },
   { name: 'Evidence Verification', href: '/evidence', icon: ShieldAlert },
   { name: 'Officer Review', href: '/review', icon: CheckSquare },

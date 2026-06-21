@@ -1,53 +1,105 @@
 "use client";
 
-import dynamic from 'next/dynamic';
-import { ShieldAlert, Users, Car, AlertTriangle } from 'lucide-react';
+import { 
+  Scale, BrainCircuit, Flame, Clock, ShieldCheck, AlertTriangle, 
+  Map, Activity, Search, Server, FileText, Cpu
+} from 'lucide-react';
 
-// Dynamically import the map to prevent SSR issues with Leaflet
-const CyberMap = dynamic(() => import('@/components/Map'), { ssr: false });
+const features = [
+  {
+    icon: Scale, title: "AI Jury System (Consensus)",
+    desc: "Multiple independent models (YOLO, Custom, Vision LLM) analyze evidence. A Consensus Engine votes to prevent single-model false positives, ensuring legal-grade accuracy."
+  },
+  {
+    icon: BrainCircuit, title: "Continuous Learning Loop",
+    desc: "Human-in-the-loop validation feeds a retraining pipeline. The system continuously adapts to local traffic behavior—evolving from general AI to road-specific AI."
+  },
+  {
+    icon: Flame, title: "Evidence Confidence Heatmap",
+    desc: "Provides visual explainability by highlighting the exact regions (driver face, missing seatbelt) that triggered the violation, rather than just raw bounding boxes."
+  },
+  {
+    icon: Clock, title: "Violation Timeline Reconstruction",
+    desc: "Tracks vehicles across multiple city cameras to generate a complete 'Violation Journey Report' instead of isolated, single-camera detections."
+  },
+  {
+    icon: ShieldCheck, title: "Image Authenticity Verification",
+    desc: "An evidence integrity module detects edited images, AI-generated tampering, or metadata manipulation, yielding a court-ready Integrity Score before processing."
+  },
+  {
+    icon: AlertTriangle, title: "Violation Risk Scoring",
+    desc: "Calculates an intelligent Risk Score = Severity × Context × Recurrence. Prioritizes dangerous multi-offenders over minor isolated infractions."
+  },
+  {
+    icon: Activity, title: "Predictive Hotspots",
+    desc: "Analyzes location, time, weather, and traffic density to forecast future violation zones, enabling proactive police deployment rather than just reactive ticketing."
+  },
+  {
+    icon: Map, title: "Traffic Digital Twin",
+    desc: "A live, interactive city map. Every violation updates heat zones in real-time, giving commanders a holistic view of the city's traffic enforcement health."
+  },
+  {
+    icon: Search, title: "Specialized Enhancement AI",
+    desc: "A Smart Router classifies image degradation (rain, fog, low-light) and dynamically applies specialized restoration models prior to violation analysis."
+  },
+  {
+    icon: FileText, title: "Violation Explanation Engine",
+    desc: "A Vision LLM translates bounding boxes into human-readable legal narratives (e.g., 'Driver head region analyzed. Helmet absent.'), satisfying judicial requirements."
+  },
+  {
+    icon: FileText, title: "Auto-Challan Draft Generation",
+    desc: "Automatically extracts OCR plate data, cross-references owner details, and drafts the penalty notice with attached evidence—ready for a single-click officer approval."
+  },
+  {
+    icon: Server, title: "Edge + Cloud Hybrid Architecture",
+    desc: "Heavy detection and OCR run on Edge cameras for zero-latency processing, while deep analytics, retraining, and reporting securely run on the Cloud."
+  }
+];
 
-export default function Dashboard() {
+export default function SystemOverview() {
   return (
-    <div className="flex-1 flex flex-col h-full bg-background p-6 overflow-y-auto">
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-white tracking-wide">Command Center</h1>
-          <p className="text-slate-400 text-sm mt-1">Real-time Traffic Intelligence & AI Violation Detection</p>
-        </div>
-        <div className="flex gap-4">
-          <div className="glass-panel px-4 py-2 rounded-md flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
-            <span className="text-sm font-medium text-slate-300">Live Feed Active</span>
+    <div className="flex-1 h-full bg-background overflow-y-auto">
+      {/* Hero Section */}
+      <div className="relative border-b border-panel-border bg-slate-900/50 overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-10 mix-blend-luminosity"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background"></div>
+        
+        <div className="relative z-10 px-8 py-16 max-w-5xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-xs font-semibold tracking-widest uppercase mb-6">
+            <Cpu size={14} /> Next-Gen Traffic Intelligence
           </div>
+          <h1 className="text-5xl font-extrabold text-white tracking-tight mb-4 text-shadow-neon">
+            Road<span className="text-neon">Lens</span> Trident AI
+          </h1>
+          <p className="text-xl text-slate-300 max-w-3xl leading-relaxed">
+            The world's first Self-Learning Multi-Agent Traffic Violation Intelligence Platform. 
+            We do not just detect violations—we act as an <span className="text-white font-bold">AI Jury</span> to generate undeniable, court-ready evidence.
+          </p>
         </div>
       </div>
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-4 gap-4 mb-6">
-        {[
-          { label: 'Active Violations (24h)', value: '1,492', icon: ShieldAlert, color: 'text-red-500', bg: 'bg-red-500/10' },
-          { label: 'Vehicles Scanned', value: '45.2k', icon: Car, color: 'text-blue-500', bg: 'bg-blue-500/10' },
-          { label: 'AI Jury Confidence', value: '94.8%', icon: Users, color: 'text-neon', bg: 'bg-cyan-500/10' },
-          { label: 'High Risk Zones', value: '12', icon: AlertTriangle, color: 'text-amber-500', bg: 'bg-amber-500/10' },
-        ].map((stat, i) => (
-          <div key={i} className="glass-panel p-4 rounded-lg flex items-center gap-4">
-            <div className={`p-3 rounded-md ${stat.bg}`}>
-              <stat.icon className={stat.color} size={24} />
-            </div>
-            <div>
-              <div className="text-2xl font-bold text-white">{stat.value}</div>
-              <div className="text-xs text-slate-400 uppercase tracking-wider mt-1">{stat.label}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Map Area */}
-      <div className="flex-1 min-h-[400px] glass-panel rounded-lg overflow-hidden relative border border-panel-border">
-        <div className="absolute top-4 left-4 z-10 glass-panel px-3 py-1.5 rounded bg-slate-900/80 border border-slate-700">
-          <span className="text-xs font-semibold text-neon tracking-widest uppercase">Digital Twin Live Map</span>
+      {/* 12 Core Features Grid */}
+      <div className="p-8">
+        <div className="flex items-center gap-3 mb-8">
+          <h2 className="text-2xl font-bold text-white tracking-wider">System Capabilities</h2>
+          <div className="h-px bg-panel-border flex-1 ml-4"></div>
         </div>
-        <CyberMap />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-12">
+          {features.map((feat, idx) => (
+            <div key={idx} className="glass-panel p-6 rounded-xl border border-slate-700/50 hover:border-cyan-500/50 transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,240,255,0.1)] group">
+              <div className="w-12 h-12 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center mb-5 group-hover:bg-cyan-950/30 group-hover:border-cyan-500/30 transition-colors">
+                <feat.icon className="text-slate-400 group-hover:text-neon transition-colors" size={24} />
+              </div>
+              <h3 className="text-lg font-bold text-white mb-3 group-hover:text-cyan-50 transition-colors">
+                {idx + 1}. {feat.title}
+              </h3>
+              <p className="text-sm text-slate-400 leading-relaxed">
+                {feat.desc}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
