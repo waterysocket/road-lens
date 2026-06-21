@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Circle, Tooltip } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
@@ -49,7 +49,7 @@ export default function CyberMap() {
         />
         
         {mockViolations.map((v) => (
-          <div key={v.id}>
+          <React.Fragment key={v.id}>
             {/* Area Label */}
             <Circle 
               center={[v.lat, v.lng]} 
@@ -73,7 +73,7 @@ export default function CyberMap() {
                 </div>
               </Popup>
             </Marker>
-          </div>
+          </React.Fragment>
         ))}
       </MapContainer>
     </div>
